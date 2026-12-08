@@ -4,7 +4,7 @@
 
 @section('content')
 <section class="property-hero">
-    <img src="{{ $property->image }}" alt="{{ $property->title }}" width="1600" height="900">
+    <img src="{{ $property->banner_url }}" alt="{{ $property->title }}" width="1600" height="900">
 </section>
 <section class="section">
     <div class="container property-detail">
@@ -20,6 +20,18 @@
                 <li>{{ ucfirst($property->type) }}</li>
             </ul>
             <p class="lead">{{ $property->description }}</p>
+
+            @if ($property->images->isNotEmpty())
+                <div class="property-gallery" data-lightbox-gallery>
+                    @foreach ($property->images as $img)
+                        <button type="button" class="gallery-item" data-lightbox-open="{{ $loop->index }}"
+                            data-src="{{ $img->url }}"
+                            aria-label="Ver foto {{ $loop->iteration }} em tamanho maior">
+                            <img src="{{ $img->url }}" alt="{{ $property->title }} — foto {{ $loop->iteration }}" loading="lazy">
+                        </button>
+                    @endforeach
+                </div>
+            @endif
         </div>
         <aside class="inquiry-card">
             <h2>Tenho interesse</h2>

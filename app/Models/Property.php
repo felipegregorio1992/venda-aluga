@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Property extends Model
 {
@@ -75,5 +77,19 @@ class Property extends Model
             })
             ->when($filters['offer'] ?? null, fn ($query, $offer) => $query->where('offer', $offer))
             ->when($filters['type'] ?? null, fn ($query, $type) => $query->where('type', $type));
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(PropertyImage::class)->orderBy('order');
+    }
+
+    public function getBannerUrlAttribute(): string
+    {
+        if ($this->image && ! str_starts_with($this->image, 'http')) {
+            return Storage::disk('public')->url($this->image);
+        }
+
+        return $this->image ?? '';
     }
 }

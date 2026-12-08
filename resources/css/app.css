@@ -505,6 +505,8 @@ h2 { font-size: clamp(32px, 3.4vw, 46px); }
     grid-template-columns: 1.4fr 0.7fr;
     gap: 32px;
 }
+.property-detail .lead { color: var(--ink); }
+.property-detail .location { color: var(--muted); }
 .inquiry-card, .contact-form {
     background: #fff;
     border-radius: 20px;
@@ -710,4 +712,335 @@ h2 { font-size: clamp(32px, 3.4vw, 46px); }
 
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
+}
+
+/* Admin datatable */
+.datatable-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+}
+.datatable-search,
+.datatable-size {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--muted);
+}
+.datatable-search input,
+.datatable-size select {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 12px;
+    min-width: 260px;
+    background: #fff;
+}
+.datatable-size select { min-width: 80px; }
+.datatable [data-dt-sort] {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+.datatable [data-dt-sort]:hover { color: var(--navy); }
+.datatable th.is-sorted { color: var(--navy); }
+.datatable th.is-sorted::after {
+    content: "▲";
+    font-size: 9px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+.datatable th.is-sorted[data-dt-dir="desc"]::after { content: "▼"; }
+.datatable-empty {
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+.datatable-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+}
+.datatable-pagination {
+    display: inline-flex;
+    gap: 6px;
+}
+.datatable-pagination button {
+    min-width: 34px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+.datatable-pagination button:hover:not(:disabled) {
+    border-color: var(--navy);
+    color: var(--navy);
+}
+.datatable-pagination button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+.datatable-pagination button.is-current {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+}
+
+/* Upload fields */
+.upload-field { display: flex; flex-direction: column; gap: 10px; }
+.upload-field > label:first-child { font-weight: 500; font-size: 14px; }
+
+input[type="file"] { display: none; }
+
+.upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border: 1.5px dashed var(--gold);
+    border-radius: 10px;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    width: fit-content;
+    transition: background .15s, border-color .15s;
+}
+.upload-btn:hover { background: #fdf8ee; border-color: var(--navy); }
+
+.upload-hint { font-size: 12px; color: var(--muted); }
+
+.upload-preview {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+}
+.upload-preview img { width: 100%; height: 220px; object-fit: cover; display: block; }
+.upload-preview-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(11,29,54,.55);
+    color: #fff;
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+/* Gallery grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+}
+.gallery-thumb {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    aspect-ratio: 4/3;
+}
+.gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-thumb .upload-preview-label { font-size: 11px; padding: 3px 8px; }
+.gallery-thumb-remove {
+    position: absolute;
+    top: 5px; right: 5px;
+    margin: 0; padding: 0;
+}
+.gallery-thumb-remove button {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(11,29,54,.7);
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+.gallery-thumb-remove button:hover { background: #c0392b; }
+
+/* Toggle checkbox */
+.toggle-field {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    width: fit-content;
+}
+.toggle-wrap { position: relative; display: flex; align-items: center; }
+/* hide the native checkbox visually but keep it accessible */
+.toggle-wrap input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.toggle-track {
+    display: flex;
+    align-items: center;
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--line);
+    padding: 2px;
+    transition: background .2s;
+    flex-shrink: 0;
+}
+.toggle-wrap input[type="checkbox"]:checked ~ .toggle-track { background: var(--navy); }
+.toggle-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    transition: transform .2s;
+    pointer-events: none;
+}
+.toggle-wrap input[type="checkbox"]:checked ~ .toggle-track .toggle-thumb { transform: translateX(20px); }
+.toggle-wrap input[type="checkbox"]:focus-visible ~ .toggle-track {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+.toggle-label { font-size: 14px; font-weight: 500; color: var(--ink); }
+
+/* Property public gallery */
+.property-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 28px;
+}
+.gallery-item {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    border: 1px solid var(--line);
+    transition: opacity .15s;
+}
+.gallery-item:hover { opacity: .88; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Gallery item as button */
+button.gallery-item {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: zoom-in;
+}
+button.gallery-item:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 10px;
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.lightbox[hidden] { display: none; }
+
+.lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 15, 26, 0.92);
+    backdrop-filter: blur(6px);
+}
+
+.lightbox-stage {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: calc(100vw - 120px);
+    max-height: calc(100vh - 60px);
+    gap: 12px;
+}
+
+.lightbox-img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 100px);
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.6);
+    transition: opacity .15s;
+}
+.lightbox-img.is-loading { opacity: 0; }
+
+.lightbox-counter {
+    color: rgba(255,255,255,.65);
+    font-size: 13px;
+    margin: 0;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    z-index: 2;
+    background: rgba(255,255,255,.12);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s;
+    line-height: 1;
+}
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover { background: rgba(255,255,255,.25); }
+
+.lightbox-close {
+    top: 16px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 72px;
+    border-radius: 8px;
+    font-size: 36px;
+}
+.lightbox-prev { left: 16px; }
+.lightbox-next { right: 16px; }
+.lightbox-prev:disabled,
+.lightbox-next:disabled { opacity: .3; cursor: default; }
+
+@media (max-width: 600px) {
+    .lightbox-stage { max-width: calc(100vw - 20px); }
+    .lightbox-prev { left: 6px; }
+    .lightbox-next { right: 6px; }
 }

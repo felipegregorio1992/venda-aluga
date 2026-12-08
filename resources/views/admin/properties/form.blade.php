@@ -1,8 +1,9 @@
-<form class="admin-form" method="POST" action="{{ $action }}">
+<form class="admin-form" method="POST" action="{{ $action }}" enctype="multipart/form-data">
     @csrf
     @if ($method !== 'POST')
         @method($method)
     @endif
+
     <label for="title">Titulo</label>
     <input id="title" type="text" name="title" value="{{ old('title', $property->title) }}" required>
     @error('title')<span class="field-error">{{ $message }}</span>@enderror
@@ -67,13 +68,68 @@
         </div>
     </div>
 
-    <label for="image">URL da foto</label>
-    <input id="image" type="url" name="image" value="{{ old('image', $property->image) }}" placeholder="https://...">
-    @error('image')<span class="field-error">{{ $message }}</span>@enderror
+    {{-- Banner --}}
+    <div class="upload-field">
+        <label for="banner">Foto principal (banner)</label>
+        @php $currentBanner = $property->exists ? ($property->banner_url ?: null) : null; @endphp
+        @if ($currentBanner)
+            <div class="upload-preview" id="banner-preview">
+                <img src="{{ $currentBanner }}" alt="Banner atual">
+                <span class="upload-preview-label">Imagem atual</span>
+            </div>
+        @else
+            <div class="upload-preview" id="banner-preview" hidden></div>
+        @endif
+        <label class="upload-btn" for="banner">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Escolher imagem
+        </label>
+        <input id="banner" type="file" name="banner" accept="image/*" data-preview="banner-preview">
+        <small class="upload-hint">JPG, PNG ou WEBP · Máx. 4 MB</small>
+        @error('banner')<span class="field-error">{{ $message }}</span>@enderror
+    </div>
 
-    <label class="remember">
-        <input type="checkbox" name="featured" value="1" @checked(old('featured', $property->featured))>
-        Mostrar em destaque na home
+    {{-- Galeria --}}
+    <div class="upload-field">
+        <label>Galeria de imagens</label>
+
+        @if ($property->exists && $property->images->isNotEmpty())
+            <div class="gallery-grid" id="gallery-current">
+                @foreach ($property->images as $img)
+                    <div class="gallery-thumb" id="gallery-thumb-{{ $img->id }}">
+                        <img src="{{ $img->url }}" alt="Foto {{ $loop->iteration }}">
+                        <div class="gallery-thumb-remove">
+                            <button type="button" title="Remover"
+                                data-delete-image="{{ $img->id }}"
+                                data-url="{{ route('admin.properties.images.destroy', $img) }}"
+                                data-token="{{ csrf_token() }}">✕</button>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+
+        <div class="gallery-grid" id="gallery-preview"></div>
+
+        <label class="upload-btn" for="gallery">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Adicionar fotos
+        </label>
+        <input id="gallery" type="file" name="gallery[]" accept="image/*" multiple data-gallery-preview="gallery-preview">
+        <small class="upload-hint">Selecione uma ou mais imagens · Máx. 4 MB cada</small>
+        @error('gallery.*')<span class="field-error">{{ $message }}</span>@enderror
+    </div>
+
+    {{-- Destaque --}}
+    <label class="toggle-field">
+        <div class="toggle-wrap">
+            <input type="hidden" name="featured" value="0">
+            <input id="featured" type="checkbox" name="featured" value="1" @checked(old('featured', $property->featured))>
+            <span class="toggle-track" aria-hidden="true">
+                <span class="toggle-thumb"></span>
+            </span>
+        </div>
+        <span class="toggle-label">Mostrar em destaque na home</span>
     </label>
 
     <div class="form-actions">

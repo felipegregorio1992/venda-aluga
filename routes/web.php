@@ -27,6 +27,7 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
+    Route::delete('properties/images/{image}', [AdminPropertyController::class, 'destroyImage'])->name('properties.images.destroy');
     Route::resource('properties', AdminPropertyController::class)->except('show');
     Route::get('configuracoes', [SettingController::class, 'edit'])->name('settings.edit');
     Route::put('configuracoes', [SettingController::class, 'update'])->name('settings.update');

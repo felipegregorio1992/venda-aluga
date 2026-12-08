@@ -24,6 +24,8 @@ class PropertyController extends Controller
 
     public function show(Property $property): View
     {
+        $property->load('images');
+
         $related = Property::query()
             ->where('id', '!=', $property->id)
             ->where(function ($query) use ($property) {
